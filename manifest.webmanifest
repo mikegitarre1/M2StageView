@@ -1,7 +1,7 @@
 {
-  "name": "M²StageView",
-  "short_name": "M²StageView",
-  "description": "Live Performance & Setlist Manager – V155",
+  "name": "M²StageView V161 Beta",
+  "short_name": "M²StageView Beta",
+  "description": "Separate V161 test installation for Safari home screen",
   "id": "./",
   "start_url": "./",
   "scope": "./",

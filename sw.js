@@ -1,31 +1,31 @@
-/* M²StageView V155 production offline shell. No user data is cached. */
-const CACHE = 'm2stageview-v155-production-1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+/* Isolated M²StageView V161 beta shell; no user data cached. */
+const CACHE = 'm2stageview-v161-beta-1';
+const ASSETS = ['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith('m2stageview-') && name !== CACHE)
-      .map(name => caches.delete(name)));
+    const names=await caches.keys();
+    await Promise.all(names.filter(n=>n.startsWith('m2stageview-v161-beta-')&&n!==CACHE)
+      .map(n=>caches.delete(n)));
     await self.clients.claim();
   })());
 });
 self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-  // Cache-first for the frozen release. Deploy a new SW cache version for future releases.
-  event.respondWith((async () => {
-    const cached = await caches.match(req, {ignoreSearch:true});
-    if (cached) return cached;
-    try { return await fetch(req); }
-    catch (error) {
-      if (req.mode === 'navigate') {
-        const fallback = await caches.match(new URL('./index.html', self.registration.scope).href);
-        if (fallback) return fallback;
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  const scope=new URL(self.registration.scope);
+  if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+  event.respondWith((async()=>{
+    const cached=await caches.match(request,{ignoreSearch:true});
+    if(cached)return cached;
+    try{return await fetch(request)}
+    catch(error){
+      if(request.mode==='navigate'){
+        const fallback=await caches.match(new URL('./index.html',scope).href);
+        if(fallback)return fallback;
       }
       throw error;
     }
