@@ -1,5 +1,5 @@
 /* Isolated M²StageView V161 beta shell; no user data cached. */
-const CACHE = 'm2stageview-v161-beta-1';
+const CACHE = 'm2stageview-v162-beta-1';
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
@@ -7,7 +7,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names=await caches.keys();
-    await Promise.all(names.filter(n=>n.startsWith('m2stageview-v161-beta-')&&n!==CACHE)
+    await Promise.all(names.filter(n=>n.startsWith('m2stageview-v162-beta-')&&n!==CACHE)
       .map(n=>caches.delete(n)));
     await self.clients.claim();
   })());

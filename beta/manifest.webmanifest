@@ -1,7 +1,7 @@
 {
-  "name": "M²StageView V161 Beta",
+  "name": "M²StageView V162 Beta",
   "short_name": "M²StageView Beta",
-  "description": "Separate V161 test installation for Safari home screen",
+  "description": "V162 beta testing of menu positioning",
   "id": "./",
   "start_url": "./",
   "scope": "./",
